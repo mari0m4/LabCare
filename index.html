@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LabCare | Medical Laboratory</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+</head>
+
+<body>
+
+<!-- ================= NAVBAR ================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <span>✚</span>
+        LabCare
+    </div>
+
+    <nav>
+        <a href="#" onclick="showPage('home')">Home</a>
+        <a href="#" onclick="showPage('labs')">Laboratories</a>
+        <a href="#" onclick="showPage('tests')">Tests</a>
+        <a href="#" onclick="showPage('results')">My Results</a>
+    </nav>
+
+    <div class="nav-buttons">
+        <button class="btn-outline" onclick="showPage('login')">
+            Login
+        </button>
+
+        <button class="btn-primary" onclick="showPage('register')">
+            Create Account
+        </button>
+    </div>
+
+</header>
+
+
+<!-- ================= HOME ================= -->
+
+<section id="home" class="page active">
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <div class="badge">
+                🧪 Easy & Secure Laboratory Booking
+            </div>
+
+            <h1>
+                Your Health,
+                <span>Our Priority.</span>
+            </h1>
+
+            <p>
+                Book your medical tests online, choose your laboratory,
+                select your appointment and receive your results online.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button
+                    class="btn-primary large"
+                    onclick="showPage('labs')">
+                    Book a Test
+                </button>
+
+                <button
+                    class="btn-outline large"
+                    onclick="showPage('tests')">
+                    Explore Tests
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="hero-card">
+
+            <div class="medical-icon">
+                🧬
+            </div>
+
+            <h3>Fast & Reliable</h3>
+
+            <p>
+                Book your appointment and access
+                your laboratory results easily.
+            </p>
+
+            <div class="stats">
+
+                <div>
+                    <strong>50+</strong>
+                    <small>Labs</small>
+                </div>
+
+                <div>
+                    <strong>200+</strong>
+                    <small>Tests</small>
+                </div>
+
+                <div>
+                    <strong>24/7</strong>
+                    <small>Access</small>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="section">
+
+        <div class="section-title">
+            <span>Our Services</span>
+            <h2>Everything You Need</h2>
+        </div>
+
+
+        <div class="services">
+
+            <div class="service-card">
+                <div class="service-icon">🏥</div>
+                <h3>Choose Laboratory</h3>
+                <p>
+                    Find the laboratory that suits
+                    your location and needs.
+                </p>
+            </div>
+
+
+            <div class="service-card">
+                <div class="service-icon">📅</div>
+                <h3>Book Appointment</h3>
+                <p>
+                    Choose an available date and
+                    time without waiting.
+                </p>
+            </div>
+
+
+            <div class="service-card">
+                <div class="service-icon">💳</div>
+                <h3>Online Payment</h3>
+                <p>
+                    Pay securely using your preferred
+                    payment method.
+                </p>
+            </div>
+            <div class="service-card">
+                <div class="service-icon">📄</div>
+                <h3>Online Results</h3>
+                <p>
+                    View and download your laboratory
+                    results online.
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= LABORATORIES ================= -->
+
+<section id="labs" class="page">
+
+    <div class="page-header">
+
+        <span>Find a laboratory</span>
+
+        <h1>
+            Choose Your Laboratory
+        </h1>
+
+        <p>
+            Select the laboratory where you want
+            to perform your tests.
+        </p>
+
+    </div>
+
+
+    <div class="search-box">
+
+        <input
+            type="text"
+            id="labSearch"
+            placeholder="Search laboratory..."
+            onkeyup="searchLabs()"
+        >
+
+        🔎
+
+    </div>
+
+
+    <div class="labs-grid" id="labsContainer">
+
+        <div class="lab-card" data-name="Al Shifa">
+
+            <div class="lab-image">
+                🏥
+            </div>
+
+            <div class="lab-info">
+
+                <span class="lab-status">
+                    ● Open
+                </span>
+
+                <h3>Al Shifa Laboratory</h3>
+
+                <p>📍 Mansoura</p>
+
+                <p>⭐️ 4.8 (120 reviews)</p>
+
+                <button
+                    class="btn-primary full"
+                    onclick="selectLab('Al Shifa Laboratory')">
+                    Choose Laboratory
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="lab-card" data-name="Al Borg">
+
+            <div class="lab-image">
+                🧬
+            </div>
+
+            <div class="lab-info">
+
+                <span class="lab-status">
+                    ● Open
+                </span>
+
+                <h3>Al Borg Laboratory</h3>
+
+                <p>📍 Mansoura</p>
+
+                <p>⭐️ 4.7 (98 reviews)</p>
+
+                <button
+                    class="btn-primary full"
+                    onclick="selectLab('Al Borg Laboratory')">
+                    Choose Laboratory
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="lab-card" data-name="Care Lab">
+
+            <div class="lab-image">
+                🔬
+            </div>
+
+            <div class="lab-info">
+
+                <span class="lab-status">
+                    ● Open
+                </span>
+
+                <h3>Care Medical Lab</h3>
+
+                <p>📍 Mansoura</p>
+
+                <p>⭐️ 4.9 (156 reviews)</p>
+
+                <button
+                    class="btn-primary full"
+                    onclick="selectLab('Care Medical Lab')">
+                    Choose Laboratory
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= TESTS ================= -->
+
+<section id="tests" class="page">
+
+    <div class="page-header">
+
+        <span>Medical Tests</span>
+
+        <h1>
+            Available Tests
+        </h1>
+
+        <p>
+            Choose the tests you need.
+        </p>
+
+    </div>
+
+
+    <div class="tests-grid">
+
+        <div class="test-card">
+
+            <div class="test-icon">
+                🩸
+            </div>
+
+            <h3>Complete Blood Count</h3>
+
+            <p>
+                CBC blood test.
+            </p>
+
+            <strong>
+                150 EGP
+            </strong>
+
+            <button
+                class="btn-primary full"
+                onclick="selectTest('Complete Blood Count',150)">
+                Book Test
+            </button>
+
+        </div>
+
+
+        <div class="test-card">
+
+            <div class="test-icon">
+                🧪
+            </div>
+
+            <h3>Vitamin D</h3>
+
+            <p>
+                Vitamin D level test.
+            </p>
+
+            <strong>
+                300 EGP
+            </strong>
+
+            <button
+                class="btn-primary full"
+                onclick="selectTest('Vitamin D',300)">
+                Book Test
+            </button>
+
+        </div>
+        <div class="test-card">
+
+            <div class="test-icon">
+                🧬
+            </div>
+
+            <h3>Thyroid Profile</h3>
+
+            <p>
+                TSH, T3 and T4.
+            </p>
+
+            <strong>
+                350 EGP
+            </strong>
+
+            <button
+                class="btn-primary full"
+                onclick="selectTest('Thyroid Profile',350)">
+                Book Test
+            </button>
+
+        </div>
+
+
+        <div class="test-card">
+
+            <div class="test-icon">
+                ❤️
+            </div>
+
+            <h3>Blood Sugar</h3>
+
+            <p>
+                Fasting blood glucose.
+            </p>
+
+            <strong>
+                100 EGP
+            </strong>
+
+            <button
+                class="btn-primary full"
+                onclick="selectTest('Blood Sugar',100)">
+                Book Test
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= BOOKING ================= -->
+
+<section id="booking" class="page">
+
+    <div class="booking-container">
+
+        <div class="page-header">
+
+            <span>Appointment</span>
+
+            <h1>
+                Book Your Appointment
+            </h1>
+
+        </div>
+
+
+        <div class="booking-card">
+
+            <div class="booking-summary">
+
+                <h3>Booking Summary</h3>
+
+                <div class="summary-row">
+                    <span>Laboratory</span>
+                    <strong id="selectedLab">
+                        Not selected
+                    </strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Test</span>
+                    <strong id="selectedTest">
+                        Not selected
+                    </strong>
+                </div>
+
+                <div class="summary-row">
+                    <span>Price</span>
+                    <strong id="selectedPrice">
+                        0 EGP
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <form onsubmit="goToPayment(event)">
+
+                <label>
+                    Appointment Date
+                </label>
+
+                <input
+                    type="date"
+                    id="appointmentDate"
+                    required
+                >
+
+
+                <label>
+                    Appointment Time
+                </label>
+
+                <select
+                    id="appointmentTime"
+                    required
+                >
+
+                    <option value="">
+                        Select time
+                    </option>
+
+                    <option>09:00 AM</option>
+                    <option>09:30 AM</option>
+                    <option>10:00 AM</option>
+                    <option>10:30 AM</option>
+                    <option>11:00 AM</option>
+                    <option>11:30 AM</option>
+                    <option>12:00 PM</option>
+
+                </select>
+
+
+                <label>
+                    Patient Name
+                </label>
+
+                <input
+                    type="text"
+                    id="patientName"
+                    placeholder="Enter your name"
+                    required
+                >
+
+
+                <label>
+                    Phone Number
+                </label>
+
+                <input
+                    type="tel"
+                    id="patientPhone"
+                    placeholder="01xxxxxxxxx"
+                    required
+                >
+
+
+                <button
+                    class="btn-primary full large"
+                    type="submit">
+                    Continue to Payment →
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= PAYMENT ================= -->
+
+<section id="payment" class="page">
+
+    <div class="payment-container">
+
+        <div class="page-header">
+
+            <span>Secure Payment</span>
+
+            <h1>
+                Choose Payment Method
+            </h1>
+
+        </div>
+        <div class="payment-card">
+
+            <div class="payment-total">
+
+                <span>Total Amount</span>
+
+                <strong id="paymentAmount">
+                    0 EGP
+                </strong>
+
+            </div>
+
+
+            <div class="payment-methods">
+
+                <button
+                    class="payment-method"
+                    onclick="selectPayment(this,'Vodafone Cash')">
+
+                    <span>📱</span>
+
+                    <div>
+                        <strong>Vodafone Cash</strong>
+                        <small>Pay using Vodafone Cash</small>
+                    </div>
+
+                </button>
+
+
+                <button
+                    class="payment-method"
+                    onclick="selectPayment(this,'InstaPay')">
+
+                    <span>💸</span>
+
+                    <div>
+                        <strong>InstaPay</strong>
+                        <small>Pay using InstaPay</small>
+                    </div>
+
+                </button>
+
+
+                <button
+                    class="payment-method"
+                    onclick="selectPayment(this,'Card')">
+
+                    <span>💳</span>
+
+                    <div>
+                        <strong>Bank Card</strong>
+                        <small>Visa / Mastercard</small>
+                    </div>
+
+                </button>
+
+            </div>
+
+
+            <button
+                class="btn-primary full large"
+                onclick="completePayment()">
+
+                Confirm Payment
+
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= CONFIRMATION ================= -->
+
+<section id="confirmation" class="page">
+
+    <div class="confirmation">
+
+        <div class="success-icon">
+            ✓
+        </div>
+
+        <h1>
+            Booking Confirmed!
+        </h1>
+
+        <p>
+            Your appointment has been successfully booked.
+        </p>
+
+
+        <div class="booking-ticket">
+
+            <h3>
+                Booking Details
+            </h3>
+
+            <div class="summary-row">
+                <span>Booking ID</span>
+                <strong id="bookingId">
+                    LAB-0000
+                </strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Laboratory</span>
+                <strong id="confirmLab"></strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Test</span>
+                <strong id="confirmTest"></strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Date</span>
+                <strong id="confirmDate"></strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Time</span>
+                <strong id="confirmTime"></strong>
+            </div>
+
+            <div class="qr">
+                <div class="fake-qr">
+                    ▦ ▦ ▦<br>
+                    ▦ ▦ ▦<br>
+                    ▦ ▦ ▦
+                </div>
+
+                <small>
+                    Show this QR code at the laboratory
+                </small>
+            </div>
+
+        </div>
+
+
+        <button
+            class="btn-primary"
+            onclick="showPage('results')">
+
+            Go to My Results
+
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= RESULTS ================= -->
+
+<section id="results" class="page">
+
+    <div class="page-header">
+
+        <span>My Medical Results</span>
+
+        <h1>
+            Laboratory Results
+        </h1>
+
+        <p>
+            Access your laboratory results securely.
+        </p>
+
+    </div>
+
+
+    <div class="results-table">
+
+        <div class="result-row header">
+
+            <span>Test</span>
+            <span>Laboratory</span>
+            <span>Date</span>
+            <span>Status</span>
+            <span>Action</span>
+
+        </div>
+
+
+        <div class="result-row">
+
+            <span>Complete Blood Count</span>
+
+            <span>Al Shifa Laboratory</span>
+
+            <span>20 Aug 2026</span>
+            <span class="status available">
+                Available
+            </span>
+
+            <button
+                class="btn-small"
+                onclick="viewResult('Complete Blood Count')">
+                View
+            </button>
+
+        </div>
+
+
+        <div class="result-row">
+
+            <span>Vitamin D</span>
+
+            <span>Care Medical Lab</span>
+
+            <span>18 Aug 2026</span>
+
+            <span class="status pending">
+                Pending
+            </span>
+
+            <button
+                class="btn-small disabled">
+                Pending
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= LOGIN ================= -->
+
+<section id="login" class="page auth-page">
+
+    <div class="auth-card">
+
+        <div class="logo">
+            <span>✚</span>
+            LabCare
+        </div>
+
+        <h1>
+            Welcome Back
+        </h1>
+
+        <p>
+            Login to manage your appointments and results.
+        </p>
+
+
+        <form onsubmit="loginUser(event)">
+
+            <label>Email</label>
+
+            <input
+                type="email"
+                id="loginEmail"
+                placeholder="example@email.com"
+                required
+            >
+
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                placeholder="••••••••"
+                required
+            >
+
+
+            <button
+                class="btn-primary full large">
+                Login
+            </button>
+
+        </form>
+
+
+        <p class="auth-link">
+            Don't have an account?
+            <a onclick="showPage('register')">
+                Create Account
+            </a>
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= REGISTER ================= -->
+
+<section id="register" class="page auth-page">
+
+    <div class="auth-card">
+
+        <div class="logo">
+            <span>✚</span>
+            LabCare
+        </div>
+
+        <h1>
+            Create Account
+        </h1>
+
+        <p>
+            Create your patient account.
+        </p>
+
+
+        <form onsubmit="registerUser(event)">
+
+            <label>Full Name</label>
+
+            <input
+                id="registerName"
+                type="text"
+                placeholder="Full name"
+                required
+            >
+
+
+            <label>Email</label>
+
+            <input
+                type="email"
+                placeholder="Email address"
+                required
+            >
+
+
+            <label>Phone</label>
+
+            <input
+                type="tel"
+                placeholder="01xxxxxxxxx"
+                required
+            >
+
+
+            <label>Password</label>
+
+            <input
+                type="password"
+                placeholder="Create password"
+                required
+            >
+
+
+            <button
+                class="btn-primary full large">
+                Create Account
+            </button>
+
+        </form>
+
+
+        <p class="auth-link">
+
+            Already have an account?
+
+            <a onclick="showPage('login')">
+                Login
+            </a>
+
+        </p>
+
+    </div>
+
+</section>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="logo">
+        <span>✚</span>
+        LabCare
+    </div>
+
+    <p>
+        Your trusted digital laboratory platform.
+    </p>
+
+    <p>
+        © 2026 LabCare. All Rights Reserved.
+    </p>
+
+</footer>
+
+
+<script src="script.js"></script>
+
+</body>
+</html>
